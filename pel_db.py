@@ -12,6 +12,7 @@ from pel_config import (
     LAST_ENV_PATH, colunas_thproc, obter_config_banco,
     CAMPOS_TEXTO_255, COLUNAS_DATA, COMMON_DEFAULTS, COMPANY_PRESETS,
     EMPRESA_REGULAR, OPTIONAL_INPUT_COLUMNS, OPTIONAL_INPUT_DEFAULTS,
+    COLUNAS_VAZIO_PERMITIDO,
 )
 
 def teste_tcp(host: str, port: int, timeout: float = 3.0) -> Tuple[bool, str]:
@@ -416,7 +417,9 @@ def montar_registros(
         for coluna in colunas_insert:
             valor = row.get(coluna, None)
             if pd.isna(valor):
-                if usar_defaults_opcionais and coluna in OPTIONAL_INPUT_DEFAULTS:
+                if coluna in COLUNAS_VAZIO_PERMITIDO:
+                    valores.append('')
+                elif usar_defaults_opcionais and coluna in OPTIONAL_INPUT_DEFAULTS:
                     valores.append(OPTIONAL_INPUT_DEFAULTS[coluna])
                 else:
                     valores.append(None)

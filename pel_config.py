@@ -613,6 +613,9 @@ OPTIONAL_INPUT_DEFAULTS = {
 
 OPTIONAL_INPUT_COLUMNS = set(OPTIONAL_INPUT_DEFAULTS)
 
+# Colunas NOT NULL no banco que podem ir vazias: NULL vira '' no INSERT, para qualquer empresa.
+COLUNAS_VAZIO_PERMITIDO = {'descricaoObjeto'}
+
 # Campos de texto que limitaremos a 255 caracteres
 CAMPOS_TEXTO_255 = [
     'partePoloAtivo','partePoloPassivo','cliente','tipoDeRito','unidade','especialidade',

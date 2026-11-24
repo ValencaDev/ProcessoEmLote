@@ -9,6 +9,7 @@ from pel_validacao import converter_moeda, converter_datas
 from pel_config import (
     CAMPOS_TEXTO_255,
     COLUNAS_DATA,
+    COLUNAS_VAZIO_PERMITIDO,
     COMMON_DEFAULTS,
     COMPANY_PRESETS,
     EMPRESA_REGULAR,
@@ -196,7 +197,9 @@ def montar_registros(
         for coluna in colunas_insert:
             valor = row.get(coluna, None)
             if pd.isna(valor):
-                if usar_defaults_opcionais and coluna in OPTIONAL_INPUT_DEFAULTS:
+                if coluna in COLUNAS_VAZIO_PERMITIDO:
+                    valores.append('')
+                elif usar_defaults_opcionais and coluna in OPTIONAL_INPUT_DEFAULTS:
                     valores.append(OPTIONAL_INPUT_DEFAULTS[coluna])
                 else:
                     valores.append(None)

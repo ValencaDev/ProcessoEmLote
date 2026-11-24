@@ -13,6 +13,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from executavel import (
     COLUNAS_DATA,
+    COLUNAS_VAZIO_PERMITIDO,
     OPTIONAL_INPUT_DEFAULTS,
     RENAME_MAP,
     colunas_thproc_regular,
@@ -91,6 +92,8 @@ def normalizar_valor_sql(valor):
 
 def normalizar_valor_coluna_sql(coluna: str, valor):
     valor = normalizar_valor_sql(valor)
+    if valor is None and coluna in COLUNAS_VAZIO_PERMITIDO:
+        return ""
     if coluna == "natureza" and isinstance(valor, str):
         return valor.rstrip()
     return valor

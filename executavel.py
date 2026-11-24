@@ -735,6 +735,9 @@ OPTIONAL_INPUT_DEFAULTS = {
 
 OPTIONAL_INPUT_COLUMNS = set(OPTIONAL_INPUT_DEFAULTS)
 
+# Colunas NOT NULL no banco que podem ir vazias: NULL vira '' no INSERT, para qualquer empresa.
+COLUNAS_VAZIO_PERMITIDO = {'descricaoObjeto'}
+
 # Campos de texto que limitaremos a 255 caracteres
 CAMPOS_TEXTO_255 = [
     'partePoloAtivo','partePoloPassivo','cliente','tipoDeRito','unidade','especialidade',
@@ -1198,7 +1201,9 @@ def montar_registros(
         for coluna in colunas_insert:
             valor = row.get(coluna, None)
             if pd.isna(valor):
-                if usar_defaults_opcionais and coluna in OPTIONAL_INPUT_DEFAULTS:
+                if coluna in COLUNAS_VAZIO_PERMITIDO:
+                    valores.append('')
+                elif usar_defaults_opcionais and coluna in OPTIONAL_INPUT_DEFAULTS:
                     valores.append(OPTIONAL_INPUT_DEFAULTS[coluna])
                 else:
                     valores.append(None)
