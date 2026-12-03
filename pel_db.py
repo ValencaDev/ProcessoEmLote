@@ -118,6 +118,18 @@ def conectar_ao_mysql() -> Tuple[object, object]:
     """
     cfg = obter_config_banco()
 
+    if not cfg['host']:
+        import sys
+        from pathlib import Path
+        import pel_config
+        pasta = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(pel_config.__file__).parent
+        raise RuntimeError(
+            "DB_HOST não definido: o arquivo .env não foi encontrado ou está sem DB_HOST.\n\n"
+            f"Coloque o .env na mesma pasta do programa:\n{pasta}\n\n"
+            f".env carregado: {pel_config.LAST_ENV_PATH or 'nenhum'}\n"
+            "Se abriu o programa direto de dentro do .zip, extraia o .zip inteiro antes."
+        )
+
     # 1) Pré-teste de rede/porta
     ok, err = teste_tcp(cfg['host'], cfg['port'], timeout=min(cfg.get('timeout', 15), 5))
     if not ok:
